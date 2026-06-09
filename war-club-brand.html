@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wake Up War Club — Brand Identity</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  --black: #0D0D0D;
+  --dark: #111111;
+  --charcoal: #1A1A1A;
+  --charcoal-mid: #222222;
+  --charcoal-light: #2A2A2A;
+  --off-white: #F0EDE8;
+  --off-white-dim: #B8B4AE;
+  --gold-deep: #8C6C1F;
+  --gold-mid: #B8922A;
+  --gold-bright: #C9A84C;
+  --gold-light: #D4B86A;
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 2rem;
+  --spacing-lg: 4rem;
+  --spacing-xl: 6rem;
+  --spacing-xxl: 10rem;
+
+  --max-width: 1200px;
+  --rule-gold: 1px solid var(--gold-mid);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--black);
+  color: var(--off-white);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ─── SECTION 1: THE MARK ─────────────────────────────────────── */
+
+.section-mark {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: var(--spacing-xxl) var(--spacing-md);
+
+  /* Base leather colour */
+  background-color: #1C1208;
+
+  /* Leather grain simulation — layered patterns */
+  background-image:
+    /* Fine grain noise top layer */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E"),
+    /* Coarse leather weave */
+    repeating-linear-gradient(
+      17deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.18) 2px,
+      rgba(0,0,0,0.18) 3px
+    ),
+    repeating-linear-gradient(
+      107deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.12) 2px,
+      rgba(0,0,0,0.12) 3px
+    ),
+    /* Tone variation */
+    radial-gradient(ellipse at 30% 20%, #251A0A 0%, transparent 55%),
+    radial-gradient(ellipse at 70% 80%, #0E0904 0%, transparent 55%),
+    radial-gradient(ellipse at 60% 30%, #1E1508 0%, transparent 40%),
+    /* Base warm near-black */
+    linear-gradient(160deg, #1C1208 0%, #0E0A04 50%, #1A1108 100%);
+}
+
+/* Vignette overlay */
+.section-mark::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.75) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Subtle cross-hatch texture on top */
+.section-mark::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(184,146,42,0.015) 0px,
+      rgba(184,146,42,0.015) 1px,
+      transparent 1px,
+      transparent 8px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(184,146,42,0.01) 0px,
+      rgba(184,146,42,0.01) 1px,
+      transparent 1px,
+      transparent 8px
+    );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.mark-inner {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+/* Corner ornament lines */
+.mark-corner {
+  position: absolute;
+  z-index: 2;
+  width: 60px;
+  height: 60px;
+}
+.mark-corner--tl { top: 40px; left: 40px; border-top: 1px solid var(--gold-deep); border-left: 1px solid var(--gold-deep); }
+.mark-corner--tr { top: 40px; right: 40px; border-top: 1px solid var(--gold-deep); border-right: 1px solid var(--gold-deep); }
+.mark-corner--bl { bottom: 40px; left: 40px; border-bottom: 1px solid var(--gold-deep); border-left: 1px solid var(--gold-deep); }
+.mark-corner--br { bottom: 40px; right: 40px; border-bottom: 1px solid var(--gold-deep); border-right: 1px solid var(--gold-deep); }
+
+.mark-pre-rule {
+  width: 48px;
+  height: 1px;
+  background: var(--gold-deep);
+  opacity: 0.7;
+}
+
+.mark-eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  color: var(--gold-mid);
+  opacity: 0.85;
+}
+
+.mark-logotype {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 12vw, 9rem);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 0.9;
+  color: transparent;
+
+  /* Embossed / letterpress effect */
+  -webkit-text-stroke: 0px;
+  background: linear-gradient(
+    180deg,
+    #C9A84C 0%,
+    #A07A28 30%,
+    #7A5C18 60%,
+    #C9A84C 80%,
+    #8C6C1F 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  /* Layered shadows for debossed/embossed letterpress */
+  filter: drop-shadow(0px 1px 0px rgba(0,0,0,0.9))
+          drop-shadow(0px -1px 0px rgba(201,168,76,0.15))
+          drop-shadow(1px 0px 0px rgba(0,0,0,0.6))
+          drop-shadow(-1px 0px 0px rgba(201,168,76,0.1));
+}
+
+.mark-subtitle {
+  font-family: var(--font-body);
+  font-size: clamp(0.55rem, 1.5vw, 0.75rem);
+  font-weight: 500;
+  letter-spacing: 0.55em;
+  text-transform: uppercase;
+  color: var(--gold-mid);
+  opacity: 0.75;
+}
+
+.mark-rule {
+  width: clamp(200px, 40vw, 480px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-mid), transparent);
+  opacity: 0.6;
+}
+
+.mark-tagline {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(0.85rem, 2vw, 1.05rem);
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  color: var(--off-white);
+  opacity: 0.55;
+}
+
+@media (max-width: 480px) {
+  .mark-corner { width: 36px; height: 36px; }
+  .mark-corner--tl, .mark-corner--tr { top: 20px; }
+  .mark-corner--bl, .mark-corner--br { bottom: 20px; }
+  .mark-corner--tl, .mark-corner--bl { left: 20px; }
+  .mark-corner--tr, .mark-corner--br { right: 20px; }
+}
+
+/* ─── SECTION 2: THE MISSION ──────────────────────────────────── */
+
+.section-mission {
+  background: var(--black);
+  padding: var(--spacing-xxl) var(--spacing-md);
+  position: relative;
+  overflow: hidden;
+}
+
+.section-mission::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-deep), transparent);
+}
+
+.mission-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.mission-label {
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--gold-mid);
+  margin-bottom: var(--spacing-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.mission-label::after {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 1px;
+  background: var(--gold-deep);
+}
+
+.mission-display {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 7vw, 6.5rem);
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1;
+  color: var(--off-white);
+  margin-bottom: var(--spacing-lg);
+  max-width: 860px;
+  letter-spacing: -0.01em;
+}
+
+.mission-display em {
+  font-style: normal;
+  color: var(--gold-bright);
+}
+
+.mission-subhead {
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 2.2vw, 1.35rem);
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--off-white-dim);
+  max-width: 600px;
+  margin-bottom: var(--spacing-xl);
+  letter-spacing: 0.02em;
+}
+
+.mission-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border-top: var(--rule-gold);
+  border-bottom: var(--rule-gold);
+  max-width: 720px;
+}
+
+.mission-pillar {
+  padding: var(--spacing-md) var(--spacing-md) var(--spacing-md) 0;
+  border-right: var(--rule-gold);
+  padding-right: var(--spacing-md);
+}
+
+.mission-pillar:last-child {
+  border-right: none;
+  padding-left: var(--spacing-md);
+  padding-right: 0;
+}
+
+.mission-pillar:nth-child(2) {
+  padding-left: var(--spacing-md);
+}
+
+.pillar-word {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--gold-bright);
+  margin-bottom: var(--spacing-xs);
+  display: block;
+}
+
+.pillar-desc {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  color: var(--off-white-dim);
+  text-transform: uppercase;
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .mission-pillars {
+    grid-template-columns: 1fr;
+    border-bottom: none;
+  }
+  .mission-pillar {
+    border-right: none;
+    border-bottom: var(--rule-gold);
+    padding: var(--spacing-md) 0;
+  }
+  .mission-pillar:nth-child(2) { padding-left: 0; }
+  .mission-pillar:last-child { padding-left: 0; border-bottom: var(--rule-gold); }
+}
+
+/* ─── SECTION 3: BROTHERHOOD IS REAL ─────────────────────────── */
+
+.section-brotherhood {
+  background: var(--charcoal);
+  padding: var(--spacing-xxl) var(--spacing-md);
+  position: relative;
+  overflow: hidden;
+}
+
+.section-brotherhood::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(184,146,42,0.02) 0px,
+      rgba(184,146,42,0.02) 1px,
+      transparent 1px,
+      transparent 48px
+    );
+  pointer-events: none;
+}
+
+.brotherhood-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-xl);
+  align-items: center;
+}
+
+/* CSS Laptop Mockup */
+.device-mockup {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.laptop-screen-wrap {
+  width: 100%;
+  max-width: 520px;
+  background: #0A0A0A;
+  border: 2px solid #2C2C2C;
+  border-bottom: none;
+  border-radius: 10px 10px 0 0;
+  padding: 18px 18px 12px;
+  position: relative;
+  box-shadow:
+    0 0 0 1px #1a1a1a,
+    inset 0 1px 0 rgba(255,255,255,0.04),
+    0 20px 60px rgba(0,0,0,0.8);
+}
+
+.laptop-camera {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #1E1E1E;
+  border: 1px solid #2A2A2A;
+  margin: 0 auto 12px;
+}
+
+.laptop-screen {
+  background: #0D0D0D;
+  border-radius: 4px;
+  overflow: hidden;
+  padding: var(--spacing-sm);
+  border: 1px solid #1C1C1C;
+  aspect-ratio: 16/10;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.war-call-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #1E1E1E;
+}
+
+.war-call-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold-deep);
+}
+
+.war-call-label {
+  font-family: var(--font-body);
+  font-size: 0.55rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold-mid);
+  opacity: 0.8;
+}
+
+.war-call-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+}
+
+.war-call-tile {
+  background: var(--charcoal);
+  border: 1px solid var(--gold-deep);
+  border-opacity: 0.3;
+  border-radius: 3px;
+  aspect-ratio: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.war-call-tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(184,146,42,0.04) 0%, transparent 60%);
+}
+
+.war-call-tile:nth-child(1)  { background: #1D1D1D; border-color: rgba(184,146,42,0.35); }
+.war-call-tile:nth-child(4)  { background: #161616; border-color: rgba(184,146,42,0.2); }
+.war-call-tile:nth-child(7)  { background: #202020; border-color: rgba(184,146,42,0.28); }
+.war-call-tile:nth-child(10) { background: #171717; border-color: rgba(184,146,42,0.22); }
+.war-call-tile:nth-child(13) { background: #1B1B1B; border-color: rgba(184,146,42,0.3); }
+.war-call-tile:nth-child(16) { background: #141414; border-color: rgba(184,146,42,0.18); }
+
+.laptop-base {
+  width: calc(100% + 24px);
+  height: 18px;
+  background: linear-gradient(180deg, #252525 0%, #1A1A1A 100%);
+  border-radius: 0 0 4px 4px;
+  border: 2px solid #2C2C2C;
+  border-top: 1px solid #333;
+  position: relative;
+  margin-top: -1px;
+}
+
+.laptop-base::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40%;
+  height: 4px;
+  background: #252525;
+  border-radius: 0 0 6px 6px;
+  border: 1px solid #2A2A2A;
+  border-top: none;
+}
+
+.device-caption {
+  margin-top: var(--spacing-sm);
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--off-white-dim);
+  opacity: 0.45;
+  text-align: center;
+}
+
+/* Brotherhood copy */
+.brotherhood-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.brotherhood-label {
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--gold-mid);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.brotherhood-label::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: var(--gold-deep);
+}
+
+.brotherhood-headline {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--off-white);
+  letter-spacing: -0.01em;
+}
+
+.brotherhood-headline span {
+  color: var(--gold-bright);
+  font-style: italic;
+}
+
+.brotherhood-body {
+  font-family: var(--font-serif);
+  font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--off-white-dim);
+  letter-spacing: 0.02em;
+}
+
+.brotherhood-stat {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding-top: var(--spacing-md);
+  border-top: var(--rule-gold);
+  opacity: 0.85;
+}
+
+.stat-number {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 900;
+  color: var(--gold-bright);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.stat-label {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--off-white-dim);
+  line-height: 1.6;
+}
+
+@media (max-width: 860px) {
+  .brotherhood-inner {
+    grid-template-columns: 1fr;
+  }
+  .device-mockup {
+    order: 2;
+    align-items: center;
+  }
+  .brotherhood-copy {
+    order: 1;
+  }
+}
+
+/* ─── SECTION 4: TESTIMONIALS ─────────────────────────────────── */
+
+.section-testimonials {
+  background: var(--dark);
+  padding: var(--spacing-xxl) var(--spacing-md);
+  position: relative;
+}
+
+.section-testimonials::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-deep), transparent);
+}
+
+.testimonials-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.section-label {
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--gold-mid);
+  margin-bottom: var(--spacing-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.section-label::after {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 1px;
+  background: var(--gold-deep);
+}
+
+.testimonials-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 700;
+  color: var(--off-white);
+  margin-bottom: var(--spacing-xl);
+  max-width: 560px;
+  line-height: 1.15;
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-xl);
+}
+
+.testimonial-card {
+  background: var(--charcoal);
+  border-top: 3px solid var(--gold-mid);
+  padding: var(--spacing-md) var(--spacing-md) var(--spacing-lg);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.testimonial-card::before {
+  content: '\201C';
+  font-family: var(--font-display);
+  font-size: 5rem;
+  font-weight: 900;
+  color: var(--gold-deep);
+  opacity: 0.25;
+  position: absolute;
+  top: 12px;
+  right: 20px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.testimonial-stars {
+  display: flex;
+  gap: 3px;
+}
+
+.star {
+  color: var(--gold-bright);
+  font-size: 0.75rem;
+}
+
+.testimonial-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--off-white);
+  flex: 1;
+}
+
+.testimonial-quote strong {
+  font-weight: 600;
+  font-style: normal;
+  color: var(--gold-light);
+}
+
+.testimonial-author {
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold-mid);
+  margin-top: auto;
+  padding-top: var(--spacing-md);
+  border-top: 1px solid rgba(184,146,42,0.2);
+}
+
+/* Pull quotes */
+.pull-quotes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-md);
+}
+
+.pull-quote {
+  padding: var(--spacing-md);
+  border-left: 2px solid var(--gold-deep);
+  background: rgba(184,146,42,0.03);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.pull-quote-text {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(0.85rem, 1.6vw, 1rem);
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--off-white-dim);
+}
+
+.pull-quote-author {
+  font-family: var(--font-body);
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold-mid);
+  opacity: 0.8;
+}
+
+@media (max-width: 860px) {
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+  }
+  .pull-quotes {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 480px) and (max-width: 860px) {
+  .testimonials-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ─── SECTION 5: THE CLUB MARK ────────────────────────────────── */
+
+.section-emblem {
+  background: var(--black);
+  padding: var(--spacing-xxl) var(--spacing-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 70vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.section-emblem::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-deep), transparent);
+}
+
+/* Subtle radial atmosphere */
+.section-emblem::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(184,146,42,0.04) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.emblem-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  text-align: center;
+}
+
+.emblem-sup {
+  font-family: var(--font-body);
+  font-size: clamp(0.6rem, 1.5vw, 0.75rem);
+  font-weight: 500;
+  letter-spacing: 0.7em;
+  text-transform: uppercase;
+  color: var(--off-white-dim);
+  opacity: 0.5;
+  margin-bottom: 0.6rem;
+}
+
+.emblem-main {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 14vw, 10rem);
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  line-height: 0.88;
+  color: var(--off-white);
+}
+
+.emblem-main span {
+  display: block;
+}
+
+.emblem-main span:first-child {
+  font-size: clamp(1.1rem, 3.5vw, 2.4rem);
+  font-weight: 400;
+  letter-spacing: 0.55em;
+  color: var(--off-white-dim);
+  opacity: 0.65;
+  margin-bottom: 0.3rem;
+}
+
+.emblem-rule-wrap {
+  position: relative;
+  margin-top: 0.5rem;
+}
+
+.emblem-rule {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-mid) 20%, var(--gold-bright) 50%, var(--gold-mid) 80%, transparent);
+}
+
+.emblem-rule-dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 5px;
+  height: 5px;
+  background: var(--gold-bright);
+  border-radius: 50%;
+}
+
+.emblem-sub {
+  font-family: var(--font-body);
+  font-size: clamp(0.5rem, 1.2vw, 0.65rem);
+  font-weight: 500;
+  letter-spacing: 0.55em;
+  text-transform: uppercase;
+  color: var(--gold-mid);
+  opacity: 0.7;
+  margin-top: 1.2rem;
+}
+
+/* ─── SECTION 6: BRAND TOKENS ─────────────────────────────────── */
+
+.section-tokens {
+  background: var(--charcoal);
+  padding: var(--spacing-xxl) var(--spacing-md);
+  position: relative;
+}
+
+.section-tokens::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-deep), transparent);
+}
+
+.tokens-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+}
+
+.tokens-heading {
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--gold-mid);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.tokens-heading::after {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 1px;
+  background: var(--gold-deep);
+}
+
+.token-section-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--off-white);
+  margin-bottom: var(--spacing-md);
+  letter-spacing: 0.02em;
+}
+
+/* Colour swatches */
+.colour-row {
+  display: flex;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+}
+
+.swatch {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  min-width: 120px;
+}
+
+.swatch-block {
+  height: 80px;
+  border-radius: 2px;
+  position: relative;
+}
+
+.swatch-block::after {
+  content: attr(data-hex);
+  position: absolute;
+  bottom: 8px;
+  left: 10px;
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.swatch-block:hover::after { opacity: 1; }
+
+.swatch-name {
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--off-white-dim);
+}
+
+.swatch-hex {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--off-white-dim);
+  opacity: 0.55;
+}
+
+/* Typography specimen */
+.type-specimens {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-md);
+}
+
+.type-specimen {
+  padding: var(--spacing-md);
+  border: 1px solid rgba(184,146,42,0.15);
+  background: var(--charcoal-mid);
+}
+
+.type-spec {
+  font-family: var(--font-body);
+  font-size: 0.55rem;
+  font-weight: 500;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold-mid);
+  opacity: 0.7;
+  margin-bottom: var(--spacing-sm);
+}
+
+.type-sample-display {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--off-white);
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+}
+
+.type-sample-body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--off-white-dim);
+  line-height: 1.6;
+}
+
+.type-meta {
+  margin-top: var(--spacing-sm);
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  font-weight: 400;
+  color: var(--off-white-dim);
+  opacity: 0.4;
+  letter-spacing: 0.1em;
+}
+
+/* Button & UI specimens */
+.ui-specimens {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  display: inline-block;
+  padding: 14px 40px;
+  background: transparent;
+  border: 1px solid var(--gold-mid);
+  color: var(--gold-bright);
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-primary:hover {
+  background: rgba(184,146,42,0.08);
+}
+
+.link-secondary {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--off-white);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(240,237,232,0.25);
+  padding-bottom: 2px;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.link-secondary:hover {
+  color: var(--gold-bright);
+  border-color: var(--gold-mid);
+}
+
+.ui-label {
+  font-family: var(--font-body);
+  font-size: 0.55rem;
+  font-weight: 500;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--off-white-dim);
+  opacity: 0.45;
+  display: block;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 640px) {
+  .type-specimens { grid-template-columns: 1fr; }
+  .colour-row { gap: 8px; }
+  .swatch { min-width: calc(50% - 4px); }
+}
+
+/* ─── FOOTER RULE ─────────────────────────────────────────────── */
+
+.site-footer {
+  background: var(--black);
+  padding: var(--spacing-lg) var(--spacing-md);
+  text-align: center;
+  border-top: var(--rule-gold);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.footer-wordmark {
+  font-family: var(--font-body);
+  font-size: 0.55rem;
+  font-weight: 500;
+  letter-spacing: 0.6em;
+  text-transform: uppercase;
+  color: var(--gold-mid);
+  opacity: 0.6;
+}
+
+.footer-note {
+  font-family: var(--font-body);
+  font-size: 0.58rem;
+  font-weight: 300;
+  letter-spacing: 0.12em;
+  color: var(--off-white-dim);
+  opacity: 0.3;
+}
+</style>
+</head>
+<body>
+
+<!-- ─── SECTION 1: THE MARK ──────────────────────────────────── -->
+<section class="section-mark">
+  <div class="mark-corner mark-corner--tl"></div>
+  <div class="mark-corner mark-corner--tr"></div>
+  <div class="mark-corner mark-corner--bl"></div>
+  <div class="mark-corner mark-corner--br"></div>
+
+  <div class="mark-inner">
+    <div class="mark-pre-rule"></div>
+    <p class="mark-eyebrow">Est. Brotherhood &nbsp;·&nbsp; Courage &nbsp;·&nbsp; Mission</p>
+
+    <h1 class="mark-logotype">The War Club</h1>
+
+    <p class="mark-subtitle">Wake Up War Club</p>
+    <div class="mark-rule"></div>
+    <p class="mark-tagline">Dominate your life in 30 days.</p>
+  </div>
+</section>
+
+<!-- ─── SECTION 2: THE MISSION ───────────────────────────────── -->
+<section class="section-mission">
+  <div class="mission-inner">
+    <p class="mission-label">The Mission</p>
+
+    <h2 class="mission-display">Most men<br>are <em>asleep.</em></h2>
+
+    <p class="mission-subhead">
+      We don't do comfort. We do brotherhood, accountability,
+      and the mission God gave you. This is where you wake up.
+    </p>
+
+    <div class="mission-pillars">
+      <div class="mission-pillar">
+        <span class="pillar-word">Mind</span>
+        <span class="pillar-desc">Renew your thinking.<br>War begins in the mind.</span>
+      </div>
+      <div class="mission-pillar">
+        <span class="pillar-word">Body</span>
+        <span class="pillar-desc">Forge the vessel.<br>Discipline is worship.</span>
+      </div>
+      <div class="mission-pillar">
+        <span class="pillar-word">Soul</span>
+        <span class="pillar-desc">Rooted in Christ.<br>Anchored by purpose.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SECTION 3: BROTHERHOOD IS REAL ──────────────────────── -->
+<section class="section-brotherhood">
+  <div class="brotherhood-inner">
+
+    <!-- CSS Laptop Mockup -->
+    <div class="device-mockup">
+      <div class="laptop-screen-wrap">
+        <div class="laptop-camera"></div>
+        <div class="laptop-screen">
+          <div class="war-call-header">
+            <div class="war-call-dot"></div>
+            <span class="war-call-label">War Call — Live</span>
+          </div>
+          <div class="war-call-grid">
+            <div class="war-call-tile"></div>
+            <div class="war-call-tile"></div>
+            <div class="war-call-tile"></div>
+            <div class="war-call-tile"></div>
+            <div class="war-call-tile"></div>
+            <div class="war-call-tile"></div>
+            <div class="war-call-tile"></div>
+            <div class="war-call-tile"></div>
+            <div class="war-call-tile"></div>
+            <div class="war-call-tile"></div>
+            <div class="war-call-tile"></div>
+            <div class="war-call-tile"></div>
+            <div class="war-call-tile"></div>
+            <div class="war-call-tile"></div>
+            <div class="war-call-tile"></div>
+            <div class="war-call-tile"></div>
+            <div class="war-call-tile"></div>
+            <div class="war-call-tile"></div>
+          </div>
+        </div>
+      </div>
+      <div class="laptop-base"></div>
+      <p class="device-caption">War Call — every week, your brothers show up.</p>
+    </div>
+
+    <!-- Copy -->
+    <div class="brotherhood-copy">
+      <p class="brotherhood-label">Brotherhood Is Real</p>
+
+      <h2 class="brotherhood-headline">
+        Every week.<br>
+        <span>18 brothers.</span><br>
+        One call.
+      </h2>
+
+      <p class="brotherhood-body">
+        The War Call isn't a webinar. It's your weekly anchor — real men,
+        real accountability, real mission. Show up or stay stuck. The brothers
+        notice when you're gone.
+      </p>
+
+      <div class="brotherhood-stat">
+        <span class="stat-number">18</span>
+        <span class="stat-label">Brothers on every call<br>Every single week</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── SECTION 4: TESTIMONIALS ──────────────────────────────── -->
+<section class="section-testimonials">
+  <div class="testimonials-inner">
+    <p class="section-label">From the Brotherhood</p>
+
+    <h2 class="testimonials-heading">What the men are saying.</h2>
+
+    <div class="testimonials-grid">
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">
+          <span class="star">★</span><span class="star">★</span>
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="testimonial-quote">
+          "Joining The War Club has been the <strong>best decision I've EVER made.</strong>
+          I've met incredible brothers who have helped me embrace my masculinity &amp;
+          achieve exponential growth in my life!"
+        </p>
+        <p class="testimonial-author">— Conman</p>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">
+          <span class="star">★</span><span class="star">★</span>
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="testimonial-quote">
+          "This is an <strong>INCREDIBLE community.</strong> It's nothing like I've ever
+          seen before. The amount of brotherly love &amp; prayer, is truly special."
+        </p>
+        <p class="testimonial-author">— Jacob</p>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">
+          <span class="star">★</span><span class="star">★</span>
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="testimonial-quote">
+          "Joining the War Club has <strong>completely transformed my life!</strong>
+          The courses and weekly calls are truly life changing, but the best part
+          is the brotherhood."
+        </p>
+        <p class="testimonial-author">— Josh Greaves</p>
+      </div>
+
+    </div>
+
+    <!-- Pull quotes -->
+    <div class="pull-quotes">
+      <div class="pull-quote">
+        <p class="pull-quote-text">
+          "Being in The War Club has super-charged my life! The access to all
+          the knowledge has meant I have learnt more in the last 6 months than EVER before."
+        </p>
+        <p class="pull-quote-author">— Harry &nbsp;★★★★★</p>
+      </div>
+      <div class="pull-quote">
+        <p class="pull-quote-text">
+          "Harry has the talent to translate deep biblical wisdom to real life
+          experience. Powerfully blessed by the Holy Spirit he genuinely helps
+          you with whatever you're facing."
+        </p>
+        <p class="pull-quote-author">— Rob &nbsp;★★★★★</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── SECTION 5: THE CLUB MARK ──────────────────────────────── -->
+<section class="section-emblem">
+  <div class="emblem-inner">
+    <p class="emblem-sup">Wake Up</p>
+    <h2 class="emblem-main">
+      <span>Wake Up</span>
+      War Club
+    </h2>
+    <div class="emblem-rule-wrap">
+      <div class="emblem-rule" style="width: clamp(260px, 60vw, 680px);"></div>
+      <div class="emblem-rule-dot"></div>
+    </div>
+    <p class="emblem-sub">Brotherhood &nbsp;·&nbsp; Accountability &nbsp;·&nbsp; Mission</p>
+  </div>
+</section>
+
+<!-- ─── SECTION 6: BRAND TOKENS ────────────────────────────────── -->
+<section class="section-tokens">
+  <div class="tokens-inner">
+
+    <p class="tokens-heading">Brand Identity Tokens</p>
+
+    <!-- Colours -->
+    <div>
+      <h3 class="token-section-title">Colour System</h3>
+      <div class="colour-row">
+        <div class="swatch">
+          <div class="swatch-block" style="background:#0D0D0D; border:1px solid #2A2A2A;" data-hex="#0D0D0D"></div>
+          <span class="swatch-name">Void</span>
+          <span class="swatch-hex">#0D0D0D</span>
+        </div>
+        <div class="swatch">
+          <div class="swatch-block" style="background:#111111; border:1px solid #2A2A2A;" data-hex="#111111"></div>
+          <span class="swatch-name">Black Field</span>
+          <span class="swatch-hex">#111111</span>
+        </div>
+        <div class="swatch">
+          <div class="swatch-block" style="background:#1A1A1A; border:1px solid #2A2A2A;" data-hex="#1A1A1A"></div>
+          <span class="swatch-name">Charcoal</span>
+          <span class="swatch-hex">#1A1A1A</span>
+        </div>
+        <div class="swatch">
+          <div class="swatch-block" style="background:#F0EDE8;" data-hex="#F0EDE8"></div>
+          <span class="swatch-name">Parchment</span>
+          <span class="swatch-hex">#F0EDE8</span>
+        </div>
+        <div class="swatch">
+          <div class="swatch-block" style="background:#B8922A;" data-hex="#B8922A"></div>
+          <span class="swatch-name">Gold Primary</span>
+          <span class="swatch-hex">#B8922A</span>
+        </div>
+        <div class="swatch">
+          <div class="swatch-block" style="background:#C9A84C;" data-hex="#C9A84C"></div>
+          <span class="swatch-name">Gold Bright</span>
+          <span class="swatch-hex">#C9A84C</span>
+        </div>
+        <div class="swatch">
+          <div class="swatch-block" style="background:#8C6C1F;" data-hex="#8C6C1F"></div>
+          <span class="swatch-name">Gold Deep</span>
+          <span class="swatch-hex">#8C6C1F</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Typography -->
+    <div>
+      <h3 class="token-section-title">Typography</h3>
+      <div class="type-specimens">
+        <div class="type-specimen">
+          <p class="type-spec">Display — Playfair Display</p>
+          <p class="type-sample-display">Conquer Weakness.<br><em>Walk in Purpose.</em></p>
+          <p class="type-meta">900 / 700 / 400 · Display headlines, pull quotes, logotype</p>
+        </div>
+        <div class="type-specimen">
+          <p class="type-spec">Body — Inter</p>
+          <p class="type-sample-body">
+            Brotherhood is not an idea. It is a choice you make every
+            week, every call, every time you show up when no one is watching.
+          </p>
+          <p class="type-meta">300 / 400 / 500 · Body copy, labels, UI</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- UI Components -->
+    <div>
+      <h3 class="token-section-title">UI Components</h3>
+      <div class="ui-specimens">
+        <div>
+          <span class="ui-label">Primary CTA</span>
+          <a href="#" class="btn-primary">Join the War Club</a>
+        </div>
+        <div>
+          <span class="ui-label">Secondary Link</span>
+          <a href="#" class="link-secondary">Learn more</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── FOOTER ─────────────────────────────────────────────────── -->
+<footer class="site-footer">
+  <p class="footer-wordmark">Wake Up War Club</p>
+  <p class="footer-note">Brand Identity Reference &nbsp;·&nbsp; Confidential &nbsp;·&nbsp; Dre Drexler &amp; Harry Armstrong</p>
+</footer>
+
+</body>
+</html>
