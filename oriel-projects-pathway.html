@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oriel — Projects We Run</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ─── Oriel brand system ───────────────────────────────────────
+     Deep Navy    #0F2438  anchor: headings, connecting pathway line
+     Oriel Green  #63C025  accent only: active step, links, badges
+     Soft Grey-Blue #D6E0E8 default card backgrounds, dividers
+     White        #FFFFFF  page background
+     Headings: Montserrat Bold. Body: Inter Regular.
+     Calm, spacious, no gradients, no heavy shadows.
+  ------------------------------------------------------------------ */
+  :root {
+    --navy: #0F2438;
+    --green: #63C025;
+    --grey-blue: #D6E0E8;
+    --white: #FFFFFF;
+    --navy-soft: rgba(15, 36, 56, 0.62);
+    --line-width: 2px;
+    --badge-size: 40px;
+    --font-head: 'Montserrat', system-ui, sans-serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+  }
+
+  * , *::before, *::after { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--white);
+    color: var(--navy);
+    font-family: var(--font-body);
+    font-weight: 400;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .pathway-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 3rem;
+  }
+
+  .pathway-intro {
+    margin: 0 0 2.25rem;
+  }
+
+  .pathway-eyebrow {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin: 0 0 0.5rem;
+  }
+
+  .pathway-heading {
+    font-family: var(--font-head);
+    font-weight: 700;
+    color: var(--navy);
+    font-size: clamp(1.6rem, 5vw, 2.25rem);
+    line-height: 1.15;
+    margin: 0 0 0.75rem;
+  }
+
+  .pathway-instruction {
+    font-family: var(--font-body);
+    font-weight: 500;
+    color: var(--navy);
+    font-size: 1rem;
+    margin: 0;
+  }
+
+  /* ─── The pathway: single navy line down the left ─────────────── */
+  .pathway {
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* The connecting line runs through the centre of every badge. */
+  .pathway::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--badge-size) / 2);
+    width: var(--line-width);
+    background: var(--navy);
+    transform: translateX(-50%);
+  }
+
+  .step {
+    position: relative;
+    padding-left: calc(var(--badge-size) + 1.1rem);
+    padding-bottom: 1.1rem;
+  }
+  .step:last-child { padding-bottom: 0; }
+
+  /* Step number badge sitting on the line */
+  .step-badge {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--badge-size);
+    height: var(--badge-size);
+    border-radius: 50%;
+    background: var(--white);
+    border: var(--line-width) solid var(--navy);
+    color: var(--navy);
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  }
+
+  /* Badge fills green when its step is expanded */
+  .step.is-open .step-badge {
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--white);
+  }
+
+  .step-card {
+    background: var(--grey-blue);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: background-color 0.25s ease;
+  }
+  .step.is-open .step-card {
+    background: var(--white);
+    box-shadow: inset 0 0 0 1px var(--grey-blue);
+  }
+
+  /* Header is a real button, full width, spanning the card */
+  .step-header {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: 0;
+    margin: 0;
+    padding: 1.15rem 1.25rem;
+    cursor: pointer;
+    font-family: var(--font-body);
+    color: inherit;
+  }
+  .step-header:focus-visible {
+    outline: 3px solid var(--green);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+
+  .step-titlerow {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .step-name {
+    font-family: var(--font-head);
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 1.15rem;
+    line-height: 1.25;
+    margin: 0;
+  }
+
+  /* Chevron indicator */
+  .step-chevron {
+    flex: 0 0 auto;
+    width: 14px;
+    height: 14px;
+    margin-top: 0.35rem;
+    border-right: 2px solid var(--navy);
+    border-bottom: 2px solid var(--navy);
+    transform: rotate(45deg);
+    transition: transform 0.25s ease;
+  }
+  .step.is-open .step-chevron {
+    transform: rotate(-135deg);
+  }
+
+  .step-tag {
+    display: block;
+    font-family: var(--font-body);
+    font-weight: 600;
+    color: var(--green);
+    font-size: 0.85rem;
+    letter-spacing: 0.02em;
+    margin: 0.4rem 0 0;
+  }
+
+  .step-teaser {
+    font-family: var(--font-body);
+    font-weight: 400;
+    color: var(--navy);
+    font-size: 0.98rem;
+    margin: 0.55rem 0 0;
+  }
+
+  /* Collapsible panel — animated via max-height (JS sets exact px) */
+  .step-panel {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+  .step-panel-inner {
+    padding: 0 1.25rem 1.25rem;
+  }
+  .step-full {
+    font-family: var(--font-body);
+    color: var(--navy);
+    font-size: 0.98rem;
+    margin: 0;
+  }
+  .step-caption {
+    font-family: var(--font-body);
+    font-weight: 500;
+    color: var(--navy-soft);
+    font-size: 0.85rem;
+    margin: 0.85rem 0 0;
+  }
+  .step-link {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-weight: 600;
+    color: var(--green);
+    text-decoration: none;
+    font-size: 0.95rem;
+    margin: 0.9rem 0 0;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s ease;
+  }
+  .step-link:hover,
+  .step-link:focus-visible { border-bottom-color: var(--green); }
+  .step-link:focus-visible {
+    outline: 3px solid var(--green);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  /* Closing note — deliberately understated, outside any card */
+  .pathway-closing {
+    font-family: var(--font-head);
+    font-weight: 600;
+    color: var(--navy);
+    font-size: 1.05rem;
+    line-height: 1.4;
+    text-align: center;
+    margin: 2.25rem 0 0;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--grey-blue);
+  }
+
+  @media (min-width: 600px) {
+    .pathway-wrap { padding: 3.5rem 2rem 4rem; }
+    .step { padding-bottom: 1.5rem; }
+    .step-name { font-size: 1.25rem; }
+    .step-header { padding: 1.35rem 1.5rem; }
+    .step-panel-inner { padding: 0 1.5rem 1.5rem; }
+  }
+
+  /* Respect reduced-motion: no animated transitions */
+  @media (prefers-reduced-motion: reduce) {
+    .step-panel,
+    .step-badge,
+    .step-chevron,
+    .step-card,
+    .step-link { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+  <main class="pathway-wrap">
+    <div class="pathway-intro">
+      <p class="pathway-eyebrow">Projects we run</p>
+      <h1 class="pathway-heading">One journey, eight connected programmes</h1>
+      <p class="pathway-instruction">Follow the journey, step by step.</p>
+    </div>
+
+    <!-- Steps are built from the data below and rendered by the script.
+         Content lives in the JS `STEPS` array — see the README for where
+         to edit copy or add a real link. -->
+    <ol class="pathway" id="pathway" aria-label="Oriel's eight connected programmes"></ol>
+
+    <p class="pathway-closing">One journey. Eight doors in. Every step points to the next.</p>
+  </main>
+
+  <script>
+  (function () {
+    "use strict";
+
+    // ─── Content ────────────────────────────────────────────────
+    // Edit copy here. `caption` and `link` are optional per step.
+    var STEPS = [
+      {
+        name: "Ground Zero",
+        tag: "The schools doorway",
+        teaser: "Creative assemblies and workshops that open the first door into a school.",
+        full: "Ground Zero is Oriel's schools work programme, delivering creative assemblies, workshops and curriculum-linked sessions that help young people explore life, values, faith, identity and the challenges they face today."
+      },
+      {
+        name: "Sound of Hope",
+        tag: "The music doorway",
+        teaser: "Singing and performance that help children explore hope and identity.",
+        full: "Sound of Hope is Oriel's music-led schools project, using singing, performance and creative teaching to help children explore hope, identity, values and faith in an engaging and memorable way."
+      },
+      {
+        name: "Pulse Bus",
+        tag: "The community doorway",
+        teaser: "A mobile youth space that takes Oriel out into schools and communities.",
+        full: "Pulse Bus takes a safe, welcoming youth work space out into schools and communities, including areas that have little else on offer, building relationships where young people already are."
+      },
+      {
+        name: "Shake Shop",
+        tag: "Weekly belonging",
+        teaser: "A weekly after-school space for young people to be known.",
+        full: "Shake Shop is a relaxed, fun and intentional weekly space where young people can enjoy food, games, creativity and friendship in a safe environment, with a short age-appropriate thought that helps them reflect on life, values and faith.",
+        caption: "For young people aged 7–16."
+      },
+      {
+        name: "Base Camp",
+        tag: "The event bridge",
+        teaser: "Fun, safe event spaces that build connection and character.",
+        full: "Base Camp is part of Oriel's wider pathway of youth events, creating fun, safe and meaningful spaces where young people can connect, take part in positive activities and engage with messages of hope, faith and character."
+      },
+      {
+        name: "Summit",
+        tag: "The faith next step",
+        teaser: "A youth gathering that helps young people take their next step in faith.",
+        full: "Summit is Oriel's youth gathering, created to help young people connect with others, encounter Jesus, grow in faith and be encouraged to live courageously in their schools, churches and communities."
+      },
+      {
+        name: "Heartbeat",
+        tag: "The prayer foundation",
+        teaser: "The prayer rhythm that holds the whole mission together.",
+        full: "Heartbeat is Oriel's prayer gathering for supporters and friends, keeping the wider mission grounded in prayer, gratitude and dependence on God."
+      },
+      {
+        name: "Building For The Future",
+        tag: "This year's season",
+        teaser: "The move toward a permanent home for everything above.",
+        full: "Building For The Future is Oriel's current transition season: a move toward a new Community Activity Centre that will give this whole pathway a permanent home. The mission continues while Oriel prayerfully explores next steps.",
+        // Point this href at the floor plan section/page once it is live.
+        link: { text: "See the building plans →", href: "#floor-plan" }
+      }
+    ];
+
+    // Set to true to allow several steps open at once; false = accordion.
+    var ALLOW_MULTIPLE_OPEN = false;
+
+    var prefersReducedMotion = window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    var pathway = document.getElementById("pathway");
+
+    function el(tag, cls, text) {
+      var node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (text != null) node.textContent = text;
+      return node;
+    }
+
+    // Build each step from data (semantic, no div-onclick)
+    STEPS.forEach(function (step, i) {
+      var num = i + 1;
+      var panelId = "step-panel-" + num;
+      var headerId = "step-header-" + num;
+
+      var li = el("li", "step");
+      li.dataset.index = String(i);
+
+      var badge = el("span", "step-badge", String(num));
+      badge.setAttribute("aria-hidden", "true");
+
+      var card = el("div", "step-card");
+
+      // Header button
+      var btn = el("button", "step-header");
+      btn.type = "button";
+      btn.id = headerId;
+      btn.setAttribute("aria-expanded", "false");
+      btn.setAttribute("aria-controls", panelId);
+
+      var titleRow = el("div", "step-titlerow");
+      var name = el("h2", "step-name", num + ". " + step.name);
+      var chevron = el("span", "step-chevron");
+      chevron.setAttribute("aria-hidden", "true");
+      titleRow.appendChild(name);
+      titleRow.appendChild(chevron);
+
+      var tag = el("span", "step-tag", step.tag);
+      var teaser = el("p", "step-teaser", step.teaser);
+
+      btn.appendChild(titleRow);
+      btn.appendChild(tag);
+      btn.appendChild(teaser);
+
+      // Collapsible panel
+      var panel = el("div", "step-panel");
+      panel.id = panelId;
+      panel.setAttribute("role", "region");
+      panel.setAttribute("aria-labelledby", headerId);
+
+      var panelInner = el("div", "step-panel-inner");
+      panelInner.appendChild(el("p", "step-full", step.full));
+
+      if (step.caption) {
+        panelInner.appendChild(el("p", "step-caption", step.caption));
+      }
+      if (step.link) {
+        var a = el("a", "step-link", step.link.text);
+        a.href = step.link.href;
+        panelInner.appendChild(a);
+      }
+      panel.appendChild(panelInner);
+
+      card.appendChild(btn);
+      card.appendChild(panel);
+      li.appendChild(badge);
+      li.appendChild(card);
+      pathway.appendChild(li);
+
+      btn.addEventListener("click", function () {
+        toggleStep(li, btn, panel);
+      });
+    });
+
+    function openStep(li, btn, panel) {
+      li.classList.add("is-open");
+      btn.setAttribute("aria-expanded", "true");
+      if (prefersReducedMotion) {
+        panel.style.maxHeight = "none";
+      } else {
+        panel.style.maxHeight = panel.scrollHeight + "px";
+      }
+      reportHeight();
+    }
+
+    function closeStep(li, btn, panel) {
+      li.classList.remove("is-open");
+      btn.setAttribute("aria-expanded", "false");
+      if (prefersReducedMotion) {
+        panel.style.maxHeight = "0px";
+      } else {
+        // From "none" we must first pin an explicit height to animate closed.
+        if (panel.style.maxHeight === "none") {
+          panel.style.maxHeight = panel.scrollHeight + "px";
+          // force reflow so the browser registers the starting height
+          void panel.offsetHeight;
+        }
+        panel.style.maxHeight = "0px";
+      }
+      reportHeight();
+    }
+
+    function toggleStep(li, btn, panel) {
+      var isOpen = li.classList.contains("is-open");
+      if (isOpen) {
+        closeStep(li, btn, panel);
+        return;
+      }
+      if (!ALLOW_MULTIPLE_OPEN) {
+        // Close any other open step (accordion behaviour)
+        var open = pathway.querySelector(".step.is-open");
+        if (open && open !== li) {
+          closeStep(open, open.querySelector(".step-header"), open.querySelector(".step-panel"));
+        }
+      }
+      openStep(li, btn, panel);
+    }
+
+    // When an open panel finishes animating, unpin its height so it can
+    // reflow freely (e.g. on window resize / font load).
+    pathway.addEventListener("transitionend", function (e) {
+      if (e.propertyName !== "max-height") return;
+      var panel = e.target;
+      if (!panel.classList.contains("step-panel")) return;
+      var li = panel.closest(".step");
+      if (li && li.classList.contains("is-open") && !prefersReducedMotion) {
+        panel.style.maxHeight = "none";
+      }
+      reportHeight();
+    });
+
+    // Keep an open panel's height correct if the layout reflows.
+    var resizeTimer;
+    window.addEventListener("resize", function () {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(reportHeight, 150);
+    });
+
+    // ─── iframe auto-resize ─────────────────────────────────────
+    // Reports content height to the parent page so a Squarespace iframe
+    // can grow/shrink with the content. On the Squarespace side, add a
+    // matching listener in a Code Block near the iframe, e.g.:
+    //
+    //   <script>
+    //     window.addEventListener('message', function (e) {
+    //       if (!e.data || e.data.type !== 'oriel-pathway-height') return;
+    //       var f = document.getElementById('oriel-pathway-iframe');
+    //       if (f) f.style.height = e.data.height + 'px';
+    //     });
+    //   <\/script>
+    //
+    // If no listener is set up, the iframe simply uses its fallback
+    // height (set via the height attribute / CSS in the embed code).
+    function reportHeight() {
+      if (window.parent === window) return; // standalone, nothing to do
+      var h = Math.ceil(document.documentElement.getBoundingClientRect().height);
+      try {
+        window.parent.postMessage({ type: "oriel-pathway-height", height: h }, "*");
+      } catch (err) { /* cross-origin restrictions — ignore */ }
+    }
+
+    window.addEventListener("load", reportHeight);
+    // Re-report once fonts have loaded, as metrics can shift the height.
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(reportHeight);
+    }
+  })();
+  </script>
+</body>
+</html>
