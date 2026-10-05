@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Road to the US</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Road to the US</h1>
+      <p class="muted">CR-1 spousal visa &middot; Lauren &rarr; Harry &middot; <span id="today"></span></p>
+    </div>
+    <div class="actions">
+      <button id="export">Export</button>
+      <label class="btn">Import<input id="import" type="file" accept="application/json" hidden></label>
+    </div>
+  </header>
+
+  <main>
+    <section class="cards" id="cards"></section>
+
+    <section class="panel progress-panel">
+      <div class="progress-head">
+        <div>
+          <div class="label">Current phase</div>
+          <div id="current-phase" class="phase-now"></div>
+        </div>
+        <div id="progress-label" class="muted"></div>
+      </div>
+      <div class="bar"><div id="progress-bar"></div></div>
+      <h3>Next up</h3>
+      <ul id="next-up" class="next-up"></ul>
+    </section>
+
+    <div class="grid">
+      <section class="col-main">
+        <h2>Steps</h2>
+        <div id="phases"></div>
+      </section>
+
+      <aside class="col-side">
+        <section class="panel">
+          <h2>Key dates</h2>
+          <div id="dates" class="dates"></div>
+        </section>
+
+        <section class="panel">
+          <h2>Fees</h2>
+          <div id="fees"></div>
+        </section>
+
+        <section class="panel">
+          <h2>Marriage evidence <span id="evidence-count" class="pill"></span></h2>
+          <form id="evidence-form" class="ev-form">
+            <input type="date" name="date">
+            <select name="type">
+              <option>Travel booking</option>
+              <option>Joint account</option>
+              <option>Shared address</option>
+              <option>Photos</option>
+              <option>Wedding</option>
+              <option>Insurance</option>
+              <option>Other</option>
+            </select>
+            <input name="desc" placeholder="What and where it's saved">
+            <button type="submit">Add</button>
+          </form>
+          <ul id="evidence-list" class="ev-list"></ul>
+        </section>
+
+        <section class="panel">
+          <h2>Notes</h2>
+          <textarea id="notes" rows="6" placeholder="Lawyer advice, RFE details, call logs&hellip;"></textarea>
+        </section>
+
+        <section class="panel">
+          <h2>Links</h2>
+          <div id="links" class="links"></div>
+        </section>
+      </aside>
+    </div>
+
+    <p class="muted small foot">Estimates use typical published ranges and are not legal advice. Check fees and processing times on uscis.gov and travel.state.gov before acting.</p>
+  </main>
+
+  <script src="process.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
